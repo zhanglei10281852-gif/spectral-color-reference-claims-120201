@@ -1,0 +1,242 @@
+{
+  "lights": {
+    "office": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "display": [
+      2,
+      0,
+      1,
+      1
+    ]
+  },
+  "possibleSpectra": {
+    "same": [
+      2,
+      2,
+      3,
+      3
+    ],
+    "different": [
+      0,
+      4,
+      3,
+      3
+    ]
+  },
+  "refs": {
+    "R": {
+      "serial": "physical-R",
+      "capacity": 1,
+      "profile": [
+        2,
+        2,
+        3,
+        3
+      ]
+    }
+  },
+  "readers": {
+    "rgb": {
+      "bins": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    "spec": {
+      "bins": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    }
+  },
+  "goods": {
+    "K": {
+      "face": "front",
+      "current": "customer"
+    },
+    "J": {
+      "face": "front",
+      "current": "store"
+    },
+    "M": {
+      "face": "front",
+      "current": "store"
+    }
+  },
+  "orders": {
+    "o1": {
+      "goods": "K",
+      "light": "office",
+      "allow": 1
+    },
+    "o2": {
+      "goods": "K",
+      "light": "display",
+      "allow": 1
+    },
+    "o3": {
+      "goods": "J",
+      "light": "office",
+      "allow": 1
+    }
+  },
+  "history": [
+    [
+      "rgb",
+      "K",
+      "front",
+      "office",
+      "R",
+      [
+        4,
+        3,
+        3
+      ]
+    ],
+    [
+      "ship",
+      "K",
+      "o1",
+      1
+    ],
+    [
+      "checkout",
+      "R",
+      "another",
+      2
+    ]
+  ],
+  "inputs": {
+    "ask": [
+      "changeLight",
+      "o2",
+      "K",
+      "display"
+    ],
+    "tryBorrow": [
+      "loanAsk",
+      "R",
+      "o2",
+      3
+    ],
+    "returned": [
+      "returnRef",
+      "R",
+      "another",
+      5
+    ],
+    "goodsReturn": [
+      "returnedGoods",
+      "K",
+      6
+    ],
+    "newReading": [
+      "spec",
+      "K",
+      "front",
+      "display",
+      "R",
+      [
+        0,
+        4,
+        3,
+        3
+      ]
+    ],
+    "replacement": [
+      "spec",
+      "M",
+      "front",
+      "display",
+      "R",
+      [
+        2,
+        2,
+        3,
+        3
+      ]
+    ],
+    "exchange": [
+      "receive",
+      "M",
+      "o2",
+      8
+    ],
+    "officeOther": [
+      "rgb",
+      "J",
+      "front",
+      "office",
+      "R",
+      [
+        4,
+        3,
+        3
+      ]
+    ],
+    "priorReferenceRead": [
+      "checkRef",
+      "spec",
+      "R",
+      5,
+      [
+        2,
+        2,
+        3,
+        3
+      ]
+    ]
+  },
+  "controls": {
+    "sameRGB": [
+      4,
+      3,
+      3
+    ],
+    "again": [
+      "loanAsk",
+      "R",
+      "o3",
+      3
+    ],
+    "wrongFace": [
+      "spec",
+      "K",
+      "back",
+      "display",
+      "R",
+      [
+        2,
+        2,
+        3,
+        3
+      ]
+    ]
+  },
+  "orderRules": {
+    "office": "narrow use",
+    "display": "measurement distinct"
+  }
+}
