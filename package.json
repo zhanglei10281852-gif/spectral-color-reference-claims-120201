@@ -7,6 +7,8 @@
     "node": "22.x"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "inspect": "node inspect-inputs.mjs",
+    "case": "node run-case.mjs"
   }
 }
